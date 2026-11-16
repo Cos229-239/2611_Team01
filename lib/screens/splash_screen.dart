@@ -41,7 +41,7 @@ class _RollingLetterState extends State<RollingLetter>
     super.initState(); // initState()
 
     _controller = AnimationController(
-      duration: const Duration(seconds: 30),
+      duration: const Duration(seconds: 1),
       // drop speed for logo should be 10 sec
       vsync: this,
     );
@@ -65,7 +65,7 @@ class _RollingLetterState extends State<RollingLetter>
     );
 
     _bounceController = AnimationController(
-      duration: const Duration(seconds: 5),
+      duration: const Duration(milliseconds: 350),
       vsync: this,
     );
     _bounceAnimation = Tween<Offset>(
@@ -100,7 +100,10 @@ class _RollingLetterState extends State<RollingLetter>
     return SlideTransition(position: _slideAnimation,
       child: SlideTransition(position: _bounceAnimation,
         child: RotationTransition(turns: _rotationAnimation,
-          child: Text(widget.letter)
+          child: Text(widget.letter,
+          style: const TextStyle(fontSize:30, fontWeight: FontWeight.bold
+          ),
+        ),
         ),
       ),
     );
@@ -145,15 +148,6 @@ class _SplashScreenState extends State<SplashScreen>{
       )
     );
   }
-
-
-
-
-
-
-
-
-
 
 
 }

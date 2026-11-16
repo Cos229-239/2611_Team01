@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:rep_watcher/screens/home_screen.dart';
 import 'screens/splash_screen.dart';
+import 'screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Rep-Watcher',
-      home: const SplashScreen(),
+      home: const HomeScreen(),
       theme: ThemeData(
         // This is the theme of your application.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
