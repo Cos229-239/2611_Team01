@@ -1,3 +1,2 @@
-2026/11/15-17:42:00.896 aac Reusing MANIFEST C:\Users\embry\AppData\Local\Temp\flutter_tools.922831e6\flutter_tools_chrome_device.ee0267c8\Default\Local Storage\leveldb/MANIFEST-000001
-2026/11/15-17:42:00.897 aac Recovering log #3
-2026/11/15-17:42:00.898 aac Reusing old log C:\Users\embry\AppData\Local\Temp\flutter_tools.922831e6\flutter_tools_chrome_device.ee0267c8\Default\Local Storage\leveldb/000003.log 
+2026/11/17-11:30:29.559 a1a4 Creating DB C:\Users\embry\AppData\Local\Temp\flutter_tools.3a3b8c60\flutter_tools_chrome_device.97aa1e2\Default\Local Storage\leveldb since it was missing.
+2026/11/17-11:30:29.567 a1a4 Reusing MANIFEST C:\Users\embry\AppData\Local\Temp\flutter_tools.3a3b8c60\flutter_tools_chrome_device.97aa1e2\Default\Local Storage\leveldb/MANIFEST-000001

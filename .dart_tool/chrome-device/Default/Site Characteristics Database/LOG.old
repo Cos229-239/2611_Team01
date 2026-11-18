@@ -1,3 +1,5 @@
-2026/11/12-19:41:41.354 c27c Reusing MANIFEST C:\Users\embry\AppData\Local\Temp\flutter_tools.749740ea\flutter_tools_chrome_device.e6c3c582\Default\Site Characteristics Database/MANIFEST-000001
-2026/11/12-19:41:41.355 c27c Recovering log #3
-2026/11/12-19:41:41.355 c27c Reusing old log C:\Users\embry\AppData\Local\Temp\flutter_tools.749740ea\flutter_tools_chrome_device.e6c3c582\Default\Site Characteristics Database/000003.log 
+2026/11/17-11:30:29.543 4310 Log #3: 21 ops saved to Table #4 OK
+2026/11/17-11:30:29.548 4310 Archiving C:\Users\embry\AppData\Local\Temp\flutter_tools.3a3b8c60\flutter_tools_chrome_device.97aa1e2\Default\Site Characteristics Database/000003.log: OK
+2026/11/17-11:30:29.548 4310 Table #4: 21 entries OK
+2026/11/17-11:30:29.550 4310 Archiving C:\Users\embry\AppData\Local\Temp\flutter_tools.3a3b8c60\flutter_tools_chrome_device.97aa1e2\Default\Site Characteristics Database/MANIFEST-000001: OK
+2026/11/17-11:30:29.556 4310 **** Repaired leveldb C:\Users\embry\AppData\Local\Temp\flutter_tools.3a3b8c60\flutter_tools_chrome_device.97aa1e2\Default\Site Characteristics Database; recovered 1 files; 531 bytes. Some data may have been lost. ****
