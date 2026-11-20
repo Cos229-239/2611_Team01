@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/today_workout_card.dart';
+
 //import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});                              // Format shortcut Ctrl + Alt + L
+  const HomeScreen({super.key}); // Format shortcut Ctrl + Alt + L
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 24),
+              const TodayWorkoutCard(),
             ],
           ),
         ),
@@ -49,6 +53,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-
-
