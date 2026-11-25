@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../widgets/today_workout_card.dart';
 
-//import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key}); // Format shortcut Ctrl + Alt + L
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      body: SafeArea(
+  Widget build(BuildContext context) {        //backgroundColor: const Color(0xFFF8F9FA),
+      return SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -49,7 +46,6 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
+      );
   }
 }

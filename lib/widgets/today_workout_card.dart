@@ -39,37 +39,34 @@ class TodayWorkoutCard extends StatelessWidget {
               Icon(Icons.access_time, size: 18),
               SizedBox(width: 6),
               Text('45 min'),
-
-
             ],
           ),
-          SizedBox(width: double.infinity, child:
-          ElevatedButton(
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.blueGrey,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              onPressed: (){
-            debugPrint("Workout Started");
-          },
+              onPressed: () {
+                debugPrint("Workout Started");
+              },
 
-              child: Row (
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
-               children:[
+                children: [
                   Icon(Icons.play_arrow),
-                 SizedBox(width: 8),
-                 const Text('Start Workout'),
-            ],
+                  SizedBox(width: 8),
+                  const Text('Start Workout'),
+                ],
               ),
-
-          ),
+            ),
           ),
         ],
       ),
-
     );
   }
 }
