@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+
 class CreateWorkoutPlanCard  extends StatelessWidget {
   const CreateWorkoutPlanCard({super.key, required this.onTap});
  final VoidCallback onTap;
@@ -30,7 +31,7 @@ class CreateWorkoutPlanCard  extends StatelessWidget {
             backgroundColor: Colors.blueGrey,
             child: Icon(
               Icons.add,
-              color: Colors.white,
+              color: Colors.black,
               size: 28,
             ),
           ),
@@ -46,7 +47,10 @@ class CreateWorkoutPlanCard  extends StatelessWidget {
           const Text(
               'Build a personalized workout routine'
           ),
+
         ],
+
+
       )
 
     )

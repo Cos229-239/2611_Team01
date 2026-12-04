@@ -1,0 +1,1 @@
+ C:\\FS\ class\ work\\FS_Project_Profolio2_3\\2611_Team01\\.dart_tool\\flutter_build\\c7e3d7347196ca0be9acb9c1abff2fde\\native_assets.json: 

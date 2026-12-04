@@ -10,7 +10,7 @@ class WorkoutPlanScreen extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const CreateWorkoutPlanScreen(),
+        builder: (context) => CreateWorkoutPlanScreen(),
       ),
     );
     //debugPrint('Opening workout creation screen');
@@ -50,7 +50,7 @@ class WorkoutPlanScreen extends StatelessWidget {
                 IconButton(               //header button
                   style: IconButton.styleFrom(
                     backgroundColor: Colors.blueGrey,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     padding: const EdgeInsets.all(12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
