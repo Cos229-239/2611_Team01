@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rep_watcher/widgets/exercise_card.dart';
+import 'package:flutter/services.dart';
+import 'package:rep_watcher/models/exercise.dart';
 
 class AddExerciseScreen extends StatefulWidget {
   const AddExerciseScreen({super.key});
@@ -32,6 +33,7 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
               const SizedBox(height: 10),
               TextField(
                 controller: nameController,
+                // keyboardType: TextInputType.Text,
                 decoration: InputDecoration(
                   labelText: 'Exercise Name',
                   hintText: 'e.g. Bench Press ',
@@ -44,7 +46,9 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
                 children: [
                   Expanded(
                     child: TextField(
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       controller: setsController,
+                      keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: 'Sets',
                         hintText: 'e.g. 3',
@@ -57,7 +61,9 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
 
                   Expanded(
                     child: TextField(
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       controller: repsController,
+                      keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: 'Reps',
                         hintText: 'e.g. 8',
@@ -69,11 +75,30 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
               ),
               SizedBox(height: 15),
               TextField(
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 controller: restTimerController,
+                keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: 'Rest Time (Seconds)',
                   hintText: '60 sec',
                   border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                height: 50,
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: saveExercise,
+
+                  child: const Text('Save Exercise'),
                 ),
               ),
             ],
@@ -81,5 +106,41 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
         ),
       ),
     );
+  }
+@override
+  void dispose() {
+    nameController.dispose();
+    setsController.dispose();
+    repsController.dispose();
+    restTimerController.dispose();
+    super.dispose();
+  }
+
+  void saveExercise() {
+    String name = nameController.text.trim();
+    int? sets = int.tryParse(setsController.text.trim());
+    int? reps = int.tryParse(repsController.text.trim());
+    int? rest = int.tryParse(restTimerController.text.trim());
+
+    if (name.isEmpty) {
+      debugPrint('You need to enter a name for your workout');
+      return;
+    } else if (sets == null || sets <= 0) {
+      debugPrint('Please enter a valid number of sets');
+      return;
+    } else if (reps == null || reps <= 0) {
+      debugPrint('Please enter a valid number of reps');
+      return;
+    }
+    else if (rest == null) {
+      rest = 0;
+    }
+    Exercise exercise = Exercise(
+      name: name,
+      sets: sets,
+      reps: reps,
+      restSeconds: rest,
+    );
+    Navigator.pop(context,exercise);
   }
 }

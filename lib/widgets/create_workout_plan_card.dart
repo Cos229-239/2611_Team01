@@ -49,10 +49,7 @@ class CreateWorkoutPlanCard  extends StatelessWidget {
           ),
 
         ],
-
-
       )
-
     )
     );
   }

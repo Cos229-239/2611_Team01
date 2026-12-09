@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../widgets/exercise_card.dart';
+
 import 'package:rep_watcher/screens/add_exercise_screen.dart';
+import 'package:rep_watcher/models/exercise.dart';
+
 class CreateWorkoutPlanScreen extends StatefulWidget {
   const CreateWorkoutPlanScreen({super.key});
 
@@ -11,10 +15,19 @@ class CreateWorkoutPlanScreen extends StatefulWidget {
 class _CreateWorkoutPlanScreen extends State<CreateWorkoutPlanScreen> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final List<Exercise> exercises = [];
 
-  void AddExercise(BuildContext context) {
+  Future<void> addExercise(BuildContext context) async {
+    final Exercise? exercise = await Navigator.push<Exercise>(
+      context,
+      MaterialPageRoute(builder: (context) => const AddExerciseScreen()),
+    );
 
-    //debugPrint('Add Exercise button is working');
+    if (exercise != null) {
+      exercises.add(exercise);
+      debugPrint('Total exercise: ${exercises.length}');
+      debugPrint('Exercise added: ${exercise.name}');
+    }
   }
 
   @override
@@ -68,11 +81,8 @@ class _CreateWorkoutPlanScreen extends State<CreateWorkoutPlanScreen> {
 
               AddExerciseCard(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) =>  AddExerciseScreen()
-                    ),
-                  );
+                  debugPrint('Card Tapped');
+                  addExercise(context);
                 },
               ),
             ],
