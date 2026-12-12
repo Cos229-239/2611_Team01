@@ -1,19 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:rep_watcher/widgets/create_workout_plan_card.dart';
-import 'create_workout_plan_screen.dart';
-class WorkoutPlanScreen extends StatelessWidget {
+import 'package:rep_watcher/screens/create_workout_plan_screen.dart';
+import 'package:rep_watcher/models/workout_plan_model.dart';
+import 'package:rep_watcher/widgets/workout_plan_card.dart';
+
+class WorkoutPlanScreen extends StatefulWidget {
   const WorkoutPlanScreen({super.key});
 
+  @override
+  State<WorkoutPlanScreen> createState() => _WorkoutPlanScreen();
+}
 
-  void createWorkoutPlan(BuildContext context){
+class _WorkoutPlanScreen extends State<WorkoutPlanScreen> {
+  final List<WorkoutPlanModel> workoutPlans = [];
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => CreateWorkoutPlanScreen(),
-      ),
-    );
-    //debugPrint('Opening workout creation screen');
+  Future<void> addWorkoutPlan(BuildContext context) async {
+    final WorkoutPlanModel? workoutPlan =
+        await Navigator.push<WorkoutPlanModel>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const CreateWorkoutPlanScreen(),
+          ),
+        );
+    if (!mounted) return;
+    if (workoutPlan != null) {
+      setState(() {
+        workoutPlans.add(workoutPlan);
+      });
+      debugPrint('Workout plan has been saved');
+    }
   }
 
   @override
@@ -47,7 +62,8 @@ class WorkoutPlanScreen extends StatelessWidget {
                   ),
                 ),
 
-                IconButton(               //header button
+                IconButton(
+                  //header button
                   style: IconButton.styleFrom(
                     backgroundColor: Colors.blueGrey,
                     foregroundColor: Colors.black,
@@ -56,21 +72,20 @@ class WorkoutPlanScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: (){
-
-                    createWorkoutPlan(context);
-
-                    },
+                  onPressed: () {
+                    addWorkoutPlan(context);
+                  },
 
                   icon: const Icon(Icons.add),
                 ),
               ],
             ),
             const SizedBox(height: 24),
-             CreateWorkoutPlanCard(onTap: (){
-               createWorkoutPlan(context);
-             }
-             ),
+            CreateWorkoutPlanCard(
+              onTap: () {
+                addWorkoutPlan(context);
+              },
+            ),
           ],
         ),
       ),

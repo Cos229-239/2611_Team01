@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:rep_watcher/models/exercise.dart';
+import 'package:rep_watcher/models/exercise_model.dart';
 
 class AddExerciseScreen extends StatefulWidget {
   const AddExerciseScreen({super.key});
@@ -135,7 +135,7 @@ class _AddExerciseScreen extends State<AddExerciseScreen> {
     else if (rest == null) {
       rest = 0;
     }
-    Exercise exercise = Exercise(
+    ExerciseModel exercise = ExerciseModel(
       name: name,
       sets: sets,
       reps: reps,

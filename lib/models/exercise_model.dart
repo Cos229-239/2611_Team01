@@ -1,8 +1,8 @@
 
 
 
-class Exercise {
-  const Exercise({
+class ExerciseModel {
+  const ExerciseModel({
     required this.name,
     required this.sets,
     required this.reps,

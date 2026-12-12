@@ -1,39 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:rep_watcher/models/exercise_model.dart';
 
 
-class AddExerciseCard extends StatelessWidget {
-  const AddExerciseCard({super.key,required this.onTap});
-final VoidCallback onTap;
+class ExerciseCard extends StatelessWidget {
+  const ExerciseCard({super.key, required this.exercise});
+  final ExerciseModel exercise;
+
+
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(17),
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.blueGrey, width: 1.5),
-          borderRadius: BorderRadius.circular(17),
-        ),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const CircleAvatar(
-              radius: 24,
-              backgroundColor: Colors.blueGrey,
-              child: Icon(Icons.add, color: Colors.black, size: 28),
+  Widget build(BuildContext context)
+  {
+
+    return Padding(
+        padding: const EdgeInsets.all(20),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.fitness_center, size: 18),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(exercise.name),
+                SizedBox(height: 10),
+
+                Text('${exercise.sets} sets x '
+                    '${exercise.reps} reps \n'
+                    '${exercise.restSeconds} seconds rest'),
+              ],
             ),
-            SizedBox(height: 18),
-            Text(
-              'Add Exercise',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 18),
-            Text('Add an exercise to your workout'),
-          ],
-        ),
+          )
+        ],
+
       ),
+
     );
+
   }
+
 }
