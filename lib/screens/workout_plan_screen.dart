@@ -124,8 +124,8 @@ class _WorkoutPlanScreen extends State<WorkoutPlanScreen> {
               const SizedBox(height: 24),
 
               Expanded(
+
             child: ListView.builder(
-                physics: NeverScrollableScrollPhysics(),
                 itemCount: workoutPlans.length,
                 itemBuilder: (context, index) {
                   return WorkoutPlanCard(
@@ -151,6 +151,7 @@ class _WorkoutPlanScreen extends State<WorkoutPlanScreen> {
                 },
               ),
               ),
+              const SizedBox(height: 12),
               CreateWorkoutPlanCard(
                 onTap: () {
                   addWorkoutPlan(context);
