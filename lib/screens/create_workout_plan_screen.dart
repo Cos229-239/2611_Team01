@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/add_exercise_card.dart';
-
 import 'package:rep_watcher/screens/add_exercise_screen.dart';
 import 'package:rep_watcher/models/exercise_model.dart';
 import 'package:rep_watcher/widgets/exercise_card.dart';
 import 'package:rep_watcher/models/workout_plan_model.dart';
 
 class CreateWorkoutPlanScreen extends StatefulWidget {
-  const CreateWorkoutPlanScreen({super.key});
+  const CreateWorkoutPlanScreen({super.key, this.existingWorkoutPlan});
+  final WorkoutPlanModel? existingWorkoutPlan;  // this screen opens from creating a workout or by editing because of the optional null parameter
 
   @override
   State<CreateWorkoutPlanScreen> createState() => _CreateWorkoutPlanScreen();
@@ -19,6 +19,17 @@ class _CreateWorkoutPlanScreen extends State<CreateWorkoutPlanScreen> {
   final TextEditingController descriptionController = TextEditingController();
   final List<ExerciseModel> exercises = [];
 
+@override
+void initState(){
+  super.initState();
+  final existingPlan = widget.existingWorkoutPlan;
+
+  if(existingPlan != null){
+    nameController.text = existingPlan.name;
+    descriptionController.text = existingPlan.description;
+    exercises.addAll(existingPlan.exercises);
+  }
+}
   Future<bool> confirmExit(BuildContext context) async {
     debugPrint('confirmExit method called');
     final bool? shouldLeave = await showDialog<bool>(
