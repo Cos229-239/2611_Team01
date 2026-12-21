@@ -44,14 +44,14 @@ void initState(){
             TextButton(
               onPressed: () {
                 Navigator.pop(context, true);
-                //  debugPrint('Discard');
+
               },
               child: Text('Yes'),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(context, false);
-                // debugPrint('Cancel');
+
               },
               child: Text('No'),
             ),
@@ -81,7 +81,7 @@ void initState(){
   }
 
   void saveWorkoutPlan() {
-    //
+
     String name = nameController.text.trim();
     String description = descriptionController.text.trim();
 
@@ -96,6 +96,18 @@ void initState(){
       exercises: List.of(exercises),
     );
     Navigator.pop(context, workoutPlan); //pop ex
+  }
+
+  void deleteExercise(int index ){
+
+  if(index >= 0 && index < exercises.length){
+    setState(() {
+      exercises.removeAt(index);
+        });
+
+  }
+
+
   }
 
   @override
@@ -176,7 +188,7 @@ void initState(){
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: exercises.length,
                     itemBuilder: (context, index) {
-                      return ExerciseCard(exercise: exercises[index]);
+                      return ExerciseCard(exercise: exercises[index],onDelete:(){deleteExercise(index);});
                     },
                   ),
                   SizedBox(height: 18),

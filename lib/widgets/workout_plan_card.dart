@@ -6,8 +6,8 @@ class WorkoutPlanCard extends StatelessWidget {
     super.key,
     required this.workoutPlan,
     required this.onTap,
-    required this.onDelete,
-    required this.onEdit
+     required this.onDelete,
+     required this.onEdit
 
   });
 
