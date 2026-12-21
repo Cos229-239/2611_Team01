@@ -47,7 +47,7 @@
       "name": "flutter",
       "rootUri": "file:///C:/Flutter.SDK/flutter_windows_3.47.9-stable/flutter/packages/flutter",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "flutter_lints",
@@ -59,7 +59,7 @@
       "name": "flutter_test",
       "rootUri": "file:///C:/Flutter.SDK/flutter_windows_3.47.9-stable/flutter/packages/flutter_test",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "leak_tracker",
@@ -86,6 +86,12 @@
       "languageVersion": "3.8"
     },
     {
+      "name": "listen",
+      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/listen-1.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
+    },
+    {
       "name": "matcher",
       "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/matcher-0.12.20",
       "packageUri": "lib/",
@@ -99,7 +105,7 @@
     },
     {
       "name": "meta",
-      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/meta-1.18.3",
+      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/meta-1.19.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
     },
@@ -113,7 +119,7 @@
       "name": "sky_engine",
       "rootUri": "file:///C:/Flutter.SDK/flutter_windows_3.47.9-stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "source_span",
@@ -147,13 +153,13 @@
     },
     {
       "name": "test_api",
-      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/test_api-0.7.12",
+      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/test_api-0.7.14",
       "packageUri": "lib/",
-      "languageVersion": "3.10"
+      "languageVersion": "3.11"
     },
     {
       "name": "vector_math",
-      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/vector_math-2.4.0",
+      "rootUri": "file:///C:/Users/embry/AppData/Local/Pub/Cache/hosted/pub.dev/vector_math-2.4.4",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -171,8 +177,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.13.7",
+  "generatorVersion": "3.14.0",
   "flutterRoot": "file:///C:/Flutter.SDK/flutter_windows_3.47.9-stable/flutter",
-  "flutterVersion": "3.47.9",
+  "flutterVersion": "3.50.1",
   "pubCache": "file:///C:/Users/embry/AppData/Local/Pub/Cache"
 }
